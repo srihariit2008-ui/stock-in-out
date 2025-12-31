@@ -1,0 +1,10 @@
+Module Name: Stock In
+
+This module increases the quantity of an existing product.
+
+Operations:
+- Accepts product ID and quantity to add.
+- Validates quantity is non-negative.
+- Updates stock using a temporary file.
+
+This module is used when new stock arrives.

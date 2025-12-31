@@ -1,0 +1,11 @@
+Module Name: Stock Out
+
+This module decreases the quantity of a product.
+
+Operations:
+- Accepts product ID and quantity to remove.
+- Checks for sufficient stock.
+- Prevents negative stock values.
+- Updates inventory safely.
+
+This ensures controlled stock reduction.

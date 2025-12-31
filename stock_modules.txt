@@ -1,0 +1,83 @@
+// Module to increase stock
+void stockIn() {
+    struct Product p;
+    FILE *fp = fopen("products.txt", "r");
+    FILE *temp = fopen("temp.txt", "w");
+    int id, qty, found = 0;
+
+    if (fp == NULL) {
+        printf("No records found.\n");
+        return;
+    }
+
+    printf("Enter Product ID for Stock In: ");
+    scanf("%d", &id);
+    printf("Enter Quantity to Add: ");
+    scanf("%d", &qty);
+
+    while (fscanf(fp, "%d|%[^|]|%d|%f\n",
+                  &p.productId, p.name, &p.quantity, &p.price) != EOF) {
+        if (p.productId == id) {
+            p.quantity += qty;
+            found = 1;
+        }
+        fprintf(temp, "%d|%s|%d|%.2f\n",
+                p.productId, p.name, p.quantity, p.price);
+    }
+
+    fclose(fp);
+    fclose(temp);
+
+    if (found) {
+        remove("products.txt");
+        rename("temp.txt", "products.txt");
+        printf("Stock updated.\n");
+    } else {
+        remove("temp.txt");
+        printf("ID not found.\n");
+    }
+}
+
+// Module to decrease stock
+void stockOut() {
+    struct Product p;
+    FILE *fp = fopen("products.txt", "r");
+    FILE *temp = fopen("temp.txt", "w");
+    int id, qty, found = 0;
+
+    if (fp == NULL) {
+        printf("No records found.\n");
+        return;
+    }
+
+    printf("Enter Product ID for Stock Out: ");
+    scanf("%d", &id);
+    printf("Enter Quantity to Remove: ");
+    scanf("%d", &qty);
+
+    while (fscanf(fp, "%d|%[^|]|%d|%f\n",
+                  &p.productId, p.name, &p.quantity, &p.price) != EOF) {
+        if (p.productId == id) {
+            if (p.quantity >= qty) {
+                p.quantity -= qty;
+                found = 1;
+            } else {
+                printf("Error: Insufficient stock (Current: %d)\n", p.quantity);
+            }
+        }
+        fprintf(temp, "%d|%s|%d|%.2f\n",
+                p.productId, p.name, p.quantity, p.price);
+    }
+
+    fclose(fp);
+    fclose(temp);
+
+    if (found) {
+        remove("products.txt");
+        rename("temp.txt", "products.txt");
+        printf("Stock updated.\n");
+    } else {
+        remove("temp.txt");
+        printf("ID not found or stock insufficient.\n");
+    }
+}
